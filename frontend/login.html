@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram - Login</title>
+  <link href="https://fonts.cdnfonts.com/css/billabong" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+      margin-top: 20px;
+    }
+
+    .left-side {
+      margin-right: 40px;
+    }
+
+    .left-side img {
+      max-width: 300px;
+      border-radius: 20px;
+    }
+
+    .login-box, .logout-box {
+      width: 300px;
+      background: #111;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Billabong', cursive;
+      font-size: 60px;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .input-box {
+      margin: 10px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #333;
+      border-radius: 3px;
+      background: #000;
+      color: #fff;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      background: #3897f0;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .error-msg {
+      color: #ff4d4d;
+      font-size: 13px;
+      margin: 10px 0;
+      display: none;
+    }
+
+    .signup-text {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .signup-text a {
+      color: #3897f0;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .logout-box {
+      display: none;
+    }
+
+    .logout-btn {
+      margin-top: 20px;
+      background: #e74c3c;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .footer-links {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      margin: 0 8px;
+      text-decoration: none;
+      color: #888;
+      font-size: 12px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!----------------------- Main Container ------------------------>
+  <div class="container">
+    <!-------------Left Side----------->
+    <div class="left-side">
+      <img src="Images/login_1.png" alt="Instagram Demo">
+    </div>
+
+    <!--------------Right side------------->
+    <div class="login-box" id="loginBox">
+      <h1>Instagram</h1>
+
+      <div class="input-box">
+        <input type="text" id="username" placeholder="Username">
+      </div>
+      <div class="input-box">
+        <input type="password" id="password" placeholder="Password">
+      </div>
+
+      <!----------------------Error Message----------------------->
+      <div class="error-msg" id="errorMsg">Invalid username or password!</div>
+
+      <button class="login-btn" onclick="login()">Log In</button>
+
+      <div class="signup-text">
+        Don't have an account? <a href="register.html">Sign up</a>
+      </div>
+    </div>
+
+    <!-- Logout Box -->
+    <div class="logout-box" id="logoutBox">
+      <h2>Welcome back, <span id="userDisplay"></span> 👋</h2>
+      <button class="logout-btn" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <!-------------------------- Footer -------------------------->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Meta</a>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Jobs</a>
+      <a href="#">Help</a>
+      <a href="#">API</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Locations</a>
+      <a href="#">Instagram Lite</a>
+      <a href="#">Meta AI</a>
+      <a href="#">Meta AI Articles</a>
+      <a href="#">Threads</a>
+      <a href="#">Contact Uploading & Non-Users</a>
+      <a href="#">Meta Verified</a>
+    </div>
+    <div class="footer-bottom">
+      <span>English</span>
+      <span>© 2025 Instagram from Meta</span>
+    </div>
+  </footer>
+
+  <!-------------------------- Script -------------------------->
+  <script>
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (username === "admin" && password === "1234") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("logoutBox").style.display = "block";
+        document.getElementById("userDisplay").innerText = username;
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+
+    function logout() {
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("logoutBox").style.display = "none";
+      document.getElementById("errorMsg").style.display = "none";
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+    }
+  </script>
+
+</body>
+</html>
